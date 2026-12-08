@@ -162,28 +162,28 @@
 
       // multiplication -- classic mistakes are a sign slip (forgetting the
       // result should be negative/positive) or being one multiple off
-      case 6: a = -mulR(); b = mulR(); text = `(${a}) × ${b}`; answer = a * b; fake1 = -answer; fake2 = answer + b; break;
-      case 7: a = mulR(); b = -mulR(); text = `${a} × (${b})`; answer = a * b; fake1 = -answer; fake2 = answer - b; break;
-      case 8: a = -mulR(); b = -mulR(); text = `(${a}) × (${b})`; answer = a * b; fake1 = -answer; fake2 = answer + b; break;
+      case 6: a = -mulR(); b = mulR(); text = `(${a}) · ${b}`; answer = a * b; fake1 = -answer; fake2 = answer + b; break;
+      case 7: a = mulR(); b = -mulR(); text = `${a} · (${b})`; answer = a * b; fake1 = -answer; fake2 = answer - b; break;
+      case 8: a = -mulR(); b = -mulR(); text = `(${a}) · (${b})`; answer = a * b; fake1 = -answer; fake2 = answer + b; break;
 
       // division -- classic mistakes are the same sign slip, or reading off
       // one of the two numbers shown in the question instead of dividing
       case 9: {
         const denom = mulR(); const k = mulR();
         const num = -(denom * k);
-        text = `(${num}) ÷ ${denom}`; answer = num / denom;
+        text = `(${num}) : ${denom}`; answer = num / denom;
         fake1 = -answer; fake2 = denom; break;
       }
       case 10: {
         const denom = -mulR(); const k = mulR();
         const num = (-denom) * k;
-        text = `${num} ÷ (${denom})`; answer = num / denom;
+        text = `${num} : (${denom})`; answer = num / denom;
         fake1 = -answer; fake2 = denom; break;
       }
       case 11: {
         const denom = -mulR(); const k = mulR();
         const num = denom * k;
-        text = `(${num}) ÷ (${denom})`; answer = num / denom;
+        text = `(${num}) : (${denom})`; answer = num / denom;
         fake1 = -answer; fake2 = denom; break;
       }
 
