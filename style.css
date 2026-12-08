@@ -1,50 +1,79 @@
-.wrap{ max-width: 760px; }
+.wrap{ max-width: 880px; }
 
-.masthead{ margin-bottom: 28px; }
-.masthead .eyebrow{ margin-bottom: 10px; }
+.masthead{ margin-bottom: 30px; }
+.masthead .eyebrow{ margin-bottom: 6px; }
+.masthead h1{ font-size: 46px; }
+@media (max-width: 520px){ .masthead h1{ font-size: 34px; } }
 
 .app-grid{
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  grid-gap: 16px;
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-gap: 22px;
+  gap: 22px;
 }
 
+/* elke app is een systeemfiche: rode kopregel, blauwe lijntjes */
 .app-card{
+  --rule: 26px;
   display: block;
   text-decoration: none;
   color: inherit;
-  background: var(--panel);
-  border: 1px solid var(--panel-border);
-  border-radius: 18px;
-  padding: 22px 20px;
-  box-shadow: 0 10px 26px rgba(90, 90, 150, 0.14);
+  background: var(--ll-card);
+  border-radius: 2px;
+  padding: 16px 18px 18px;
+  box-shadow: var(--shadow-card);
+  transform: rotate(-0.6deg);
   transition: transform 0.15s, box-shadow 0.15s;
 }
-.app-card:hover{
-  transform: translateY(-3px);
-  box-shadow: 0 14px 32px rgba(90, 90, 150, 0.2);
+.app-card:nth-child(3n+2){ transform: rotate(0.45deg); }
+.app-card:nth-child(3n+3){ transform: rotate(-0.3deg); }
+.app-card:nth-child(4n+4){ transform: rotate(0.8deg); }
+.app-card:hover,
+.app-card:focus-visible{
+  transform: rotate(0deg) translateY(-3px);
+  box-shadow: var(--shadow-paper);
 }
 
+.app-card .head{
+  display: flex;
+  align-items: center;
+  padding-bottom: 8px;
+  margin-bottom: 0;
+  border-bottom: 2px solid var(--ll-rule-red);
+}
 .app-card .icon{
-  color: var(--accent);
-  margin-bottom: 10px;
+  color: var(--ll-pen);
+  margin-right: 10px;
+  flex: 0 0 auto;
 }
 .app-card .icon svg{
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   display: block;
 }
 .app-card h2{
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 18px;
-  margin: 0 0 6px;
-}
-.app-card p{
-  font-size: 12.5px;
-  color: var(--text-muted);
-  line-height: 1.5;
+  font-family: var(--font-hand);
+  font-size: 19px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   margin: 0;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.app-card:hover h2{
+  background: linear-gradient(176deg, rgba(248, 220, 76, 0) 40%, rgba(248, 220, 76, 0.8) 42%, rgba(248, 220, 76, 0.7) 88%, rgba(248, 220, 76, 0) 90%);
+}
+/* tekst op de lijntjes: lijnhoogte en lijnafstand lopen gelijk */
+.app-card p{
+  font-size: 16px;
+  color: var(--ll-ink-soft);
+  line-height: var(--rule);
+  margin: 0;
+  padding-top: 2px;
+  min-height: calc(4 * var(--rule) + 2px);
+  background-image: linear-gradient(to bottom, rgba(143, 176, 212, 0) calc(var(--rule) - 1px), var(--ll-rule-blue) calc(var(--rule) - 1px), var(--ll-rule-blue) var(--rule));
+  background-size: 100% var(--rule);
+  background-position: 0 2px;
 }
 
-.footer-row{ margin-top: 28px; }
+.footer-row{ margin-top: 30px; }

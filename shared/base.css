@@ -1,34 +1,97 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+/* ==========================================================================
+   sjc-apps -- gedeelde stijl in "looseleaf"-look: losse blaadjes papier,
+   potloodlijnen, blauwe pen, markeerstift en post-its op een bureau.
+   Gebaseerd op het kleurenpalet en lettertype van Looseleaf
+   (https://github.com/kevintngo/looseleaf, MIT -- zie fonts/LICENSE-looseleaf.txt).
+
+   Let op: oude Chromium (Clevertouch-borden) -- geen flex `gap`, geen
+   color-mix(), geen `inset`, geen losse `rotate`/`translate`-properties.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap');
+
+@font-face{
+  font-family: "Kevin Sans";
+  src: url("fonts/KevinSans-Regular.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face{
+  font-family: "Kevin Sans";
+  src: url("fonts/KevinSans-Bold.woff2") format("woff2");
+  font-weight: 600 700; font-style: normal; font-display: swap;
+}
 
 :root{
-  --bg-1: #d8c3f0;
-  --bg-2: #c1c9f4;
-  --bg-3: #9fbdf6;
+  /* ---- looseleaf-palet ---- */
+  --ll-desk: #a8c8bb;
+  --ll-desk-deep: #93b4a7;
+  --ll-paper: #f8f5ee;
+  --ll-paper-shade: #ece6da;
+  --ll-slip: #fbf8f1;
+  --ll-card: #fbf6e9;
+  --ll-ink: #2a2420;
+  --ll-ink-soft: #4a423b;
+  --ll-pen: #2c4f9e;          /* blauwe balpen */
+  --ll-pen-deep: #1f3b7a;
+  --ll-pencil: #8e887f;       /* potloodlijn */
+  --ll-pencil-text: #5a554e;
+  --ll-rule-blue: #8fb0d4;
+  --ll-rule-red: #d9776a;
+  --ll-marker: #df6b3c;       /* oranje marker */
+  --ll-hi: #f8dc4c;           /* fluo-markeerstift */
+  --ll-red: #c2412d;
+  --ll-green: #3b7a4b;
+  --ll-sticky-yellow: #f7e38a;
+  --ll-sticky-green: #cfe6a8;
+  --ll-sticky-orange: #f7c08e;
+  --ll-sticky-pink: #f6b8b0;
+  --ll-sticky-blue: #bcd8f0;
+  --ll-tape: rgba(246, 244, 236, 0.6);
+  --ll-tape-edge: rgba(140, 135, 120, 0.35);
 
-  --panel: #e6e4fb;
-  --panel-border: #ffffffaa;
+  --font-hand: "Kevin Sans", "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 
-  --tile: #ffffff;
-  --tile-shadow: rgba(60, 66, 110, 0.16);
-  --tile-text: #2f3350;
+  /* schaduwen in warme bruintint, zoals papier op een bureau */
+  --shadow-paper: 0 1px 1.5px rgba(58, 44, 30, 0.18), 0 2px 5px -1px rgba(58, 44, 30, 0.14), 0 12px 22px -8px rgba(58, 44, 30, 0.28);
+  --shadow-card:  0 1px 1.5px rgba(58, 44, 30, 0.2), 0 6px 11px -5px rgba(58, 44, 30, 0.24);
+  --shadow-sticky: 0 1px 1px rgba(58, 44, 30, 0.18), 0 9px 10px -7px rgba(58, 44, 30, 0.35);
+  --shadow-ink: 2px 3px 0 var(--ll-ink);
 
-  --accent: #5a51b8;
-  --accent-2: #7c75cc;
+  /* "met de hand getekende" hoeken */
+  --wobble-1: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --wobble-2: 15px 225px 15px 255px / 255px 15px 225px 15px;
+  --wobble-sm: 8px 3px 9px 4px / 3px 9px 4px 8px;
 
-  --p1: #5a51b8;
-  --p1-soft: #e3e0fd;
-  --p2: #ef8a3d;
-  --p2-soft: #fde8d4;
+  /* ---- semantische namen (gebruikt door alle apps) ---- */
+  --bg-1: var(--ll-desk);
+  --bg-2: var(--ll-desk);
+  --bg-3: var(--ll-desk-deep);
 
-  --correct: #55c793;
-  --correct-bg: #d9f5e6;
-  --wrong: #f0587a;
-  --wrong-bg: #fcdfe6;
-  --missed: #f0a93b;
-  --missed-bg: #fdecd0;
+  --panel: var(--ll-paper);
+  --panel-border: rgba(142, 136, 127, 0.6);   /* zachte potloodlijn */
 
-  --text: #2f3350;
-  --text-muted: #6b7094;
+  --tile: var(--ll-slip);
+  --tile-shadow: rgba(58, 44, 30, 0.22);
+  --tile-text: var(--ll-ink);
+
+  --accent: var(--ll-pen);
+  --accent-2: #4a6fbf;
+
+  --p1: var(--ll-pen);
+  --p1-soft: #e2ebf6;
+  --p2: #c4572b;
+  --p2-soft: #fbe3d2;
+
+  --correct: var(--ll-green);
+  --correct-bg: #dfe9d8;
+  --wrong: var(--ll-red);
+  --wrong-bg: #f9dcd5;
+  --missed: #a4502a;
+  --missed-bg: #fbedb9;
+
+  --text: var(--ll-ink);
+  --text-muted: var(--ll-pencil-text);
 }
 
 *{ box-sizing: border-box; }
@@ -37,7 +100,9 @@ html,body{
   margin:0;
   padding:0;
   min-height: 100vh;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-hand);
+  font-size: 16px;
+  letter-spacing: -0.01em;
   color: var(--text);
 }
 
@@ -46,8 +111,22 @@ body{
   align-items:flex-start;
   justify-content:center;
   padding: 28px 14px;
-  background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
+  background-color: var(--ll-desk);
+  background-image: radial-gradient(ellipse 120% 100% at 50% 40%, rgba(58, 44, 30, 0) 60%, rgba(58, 44, 30, 0.09));
   background-attachment: fixed;
+}
+
+::selection{ background: rgba(248, 220, 76, 0.62); color: var(--ll-ink); }
+:focus-visible{ outline: 2px solid var(--ll-pen); outline-offset: 2px; }
+a{ color: var(--ll-pen); }
+a:hover{ color: var(--ll-pen-deep); }
+
+mark, .hi{
+  background: linear-gradient(100deg, rgba(248, 220, 76, 0) 0%, rgba(248, 220, 76, 0.75) 4%, rgba(248, 220, 76, 0.62) 96%, rgba(248, 220, 76, 0) 100%);
+  color: inherit;
+  padding: 0 0.12em;
+  margin: 0 -0.12em;
+  border-radius: 3px 8px 4px 9px / 8px 3px 9px 4px;
 }
 
 .wrap{
@@ -55,53 +134,67 @@ body{
   max-width: 920px;
 }
 
+/* ---- titel bovenaan: geschreven op het bureau ---- */
 .masthead{ text-align:center; margin-bottom: 18px; }
 .masthead .eyebrow{
-  font-size: 11px; letter-spacing: 3px; color: var(--accent);
-  text-transform: uppercase; margin-bottom: 6px; font-weight: 700;
+  font-size: 13px; letter-spacing: 2px; color: var(--ll-ink-soft);
+  text-transform: uppercase; margin-bottom: 4px; font-weight: 700;
 }
+.masthead .eyebrow a{ color: inherit; text-decoration: none; }
+.masthead .eyebrow a:hover{ color: var(--ll-pen-deep); text-decoration: underline; }
 .masthead h1{
-  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
-  font-size: 30px; margin: 0; letter-spacing: -0.5px; color: var(--text);
+  font-family: var(--font-hand); font-weight: 700;
+  font-size: 40px; line-height: 1.15; margin: 2px 0 0; letter-spacing: 0; color: var(--text);
 }
-.masthead h1 .sup{ color: var(--accent); }
+/* het tweede deel van de titel wordt "aangestreept" met markeerstift */
+.masthead h1 .sup{
+  color: var(--text);
+  background: linear-gradient(176deg, rgba(248, 220, 76, 0) 38%, rgba(248, 220, 76, 0.85) 40%, rgba(248, 220, 76, 0.75) 86%, rgba(248, 220, 76, 0) 88%);
+}
 
+@media (max-width: 520px){
+  .masthead h1{ font-size: 30px; }
+  .masthead .eyebrow{ font-size: 11px; letter-spacing: 1.2px; }
+}
+
+/* ---- puntentelling: een strookje papier ---- */
 .hud{
   display:flex;
   justify-content: center;
   align-items:center;
   margin-bottom: 14px;
-  padding: 12px 20px;
+  padding: 10px 20px;
   background: var(--panel);
-  border: 1px solid var(--panel-border);
-  border-radius: 14px;
-  box-shadow: 0 6px 18px rgba(90, 90, 150, 0.12);
+  border: 1.5px solid var(--panel-border);
+  border-radius: 3px;
+  box-shadow: var(--shadow-card);
   flex-wrap: wrap;
 }
 /* margin i.p.v. flex `gap` -- oude Chromium (Clevertouch-borden) kent geen flex gap */
 .hud-item{ display:flex; flex-direction:column; align-items:center; margin: 4px 14px; }
-.hud-item .label{ font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); }
-.hud-item .value{ font-family:'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; margin-top: 2px; }
+.hud-item .label{ font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); }
+.hud-item .value{ font-family: var(--font-hand); font-size: 26px; font-weight: 700; margin-top: 0; line-height: 1.1; }
 
 .progress-dots{ display:grid; grid-gap: 5px; gap: 5px; margin-bottom: 14px; }
 .progress-dots .pd{
-  height: 8px; border-radius: 4px; background: #ffffff;
-  border: 1px solid #d9d6f2; transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  height: 9px; border-radius: var(--wobble-sm); background: var(--ll-slip);
+  border: 1.5px solid var(--ll-pencil); transition: background 0.2s, border-color 0.2s, transform 0.2s;
 }
 .progress-dots .pd.on,
 .progress-dots .pd.done{ background: var(--correct); border-color: var(--correct); }
-.progress-dots .pd.current{ background: var(--accent); border-color: var(--accent); transform: scaleY(1.3); }
+.progress-dots .pd.current{ background: var(--ll-hi); border-color: var(--ll-ink); transform: scaleY(1.3); }
 
 .footer-row{
   display:flex; justify-content: center; align-items:center;
   margin-top: 14px; text-align:center;
 }
 .footer-row > * + *{ margin-left: 10px; }
-.hint{ font-size: 11px; color: var(--text-muted); line-height: 1.5; }
+.hint{ font-size: 14px; color: var(--ll-ink-soft); line-height: 1.5; }
 
+/* ---- dialoogvensters: een kaartje op het bureau ---- */
 .overlay{
   position: fixed; top: 0; right: 0; bottom: 0; left: 0;
-  background: rgba(60, 55, 100, 0.35);
+  background: rgba(58, 44, 30, 0.32);
   -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
   display:none; align-items:center; justify-content:center; padding: 20px; z-index: 10;
 }
@@ -125,43 +218,152 @@ body{
   pointer-events: auto;
 }
 .notice .card{
-  padding: 20px 22px;
-  box-shadow: 0 14px 34px rgba(60, 55, 100, 0.32);
+  padding: 22px 22px 20px;
+  background: var(--ll-sticky-yellow);
+  box-shadow: var(--shadow-sticky);
 }
-.notice .card .icon{ font-size: 26px; margin-bottom: 2px; }
-.notice .card h2{ font-size: 17px; margin-bottom: 5px; }
-.notice .card p{ font-size: 12px; margin-bottom: 14px; }
+.notice .card .icon{ font-size: 28px; margin-bottom: 2px; }
+.notice .card h2{ font-size: 21px; margin-bottom: 5px; }
+.notice .card p{ font-size: 15px; margin-bottom: 14px; color: var(--ll-ink-soft); }
 .notice .card .stat-row{ margin-bottom: 14px; }
 .notice .card .stat{ margin: 0 9px; }
-.notice .card .stat .n{ font-size: 19px; }
-.notice button.primary{ padding: 9px 20px; font-size: 13px; }
+.notice .card .stat .n{ font-size: 23px; }
+.notice button.primary{ padding: 8px 20px; font-size: 16px; }
 
 .card{
-  background: #ffffff; border: 1px solid var(--panel-border); border-radius: 20px;
-  padding: 32px 28px; max-width: 400px; width:100%; text-align:center;
-  box-shadow: 0 20px 50px rgba(60, 55, 100, 0.28);
+  position: relative;
+  background: var(--ll-card);
+  border: none;
+  border-radius: 3px;
+  padding: 34px 28px 28px;
+  max-width: 420px; width:100%; text-align:center;
+  box-shadow: var(--shadow-paper);
+  transform: rotate(-0.6deg);
 }
-.card .icon{ font-family:'Space Grotesk', sans-serif; font-size: 38px; font-weight: 700; margin-bottom: 6px; }
+/* stukje plakband bovenaan */
+.card::before{
+  content: "";
+  position: absolute;
+  top: -11px; left: 50%;
+  width: 96px; height: 24px;
+  margin-left: -48px;
+  background: var(--ll-tape);
+  border-left: 1px dashed var(--ll-tape-edge);
+  border-right: 1px dashed var(--ll-tape-edge);
+  box-shadow: 0 1px 2px rgba(58, 44, 30, 0.12);
+  transform: rotate(-2.5deg);
+}
+.card .icon{ font-family: var(--font-hand); font-size: 42px; font-weight: 700; margin-bottom: 4px; }
 .card.start .icon{ color: var(--accent); }
 .card.over .icon{ color: var(--wrong); }
 .card.win .icon{ color: var(--correct); }
 
-.card h2{ font-family:'Space Grotesk', sans-serif; margin: 0 0 8px; font-size: 22px; }
-.card p{ color: var(--text-muted); font-size: 13px; line-height: 1.6; margin: 0 0 20px; }
+.card h2{ font-family: var(--font-hand); margin: 0 0 8px; font-size: 27px; line-height: 1.2; }
+.card p{ color: var(--ll-ink-soft); font-size: 16px; line-height: 1.55; margin: 0 0 20px; }
 .card .stat-row{ display:flex; justify-content:center; margin-bottom: 22px; }
 .card .stat{ display:flex; flex-direction:column; margin: 0 11px; }
-.card .stat .l{ margin-top: 2px; }
-.card .stat .n{ font-family:'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: var(--accent); }
-.card .stat .l{ font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); }
+.card .stat .n{ font-family: var(--font-hand); font-size: 30px; font-weight: 700; color: var(--accent); line-height: 1.1; }
+.card .stat .l{ margin-top: 2px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); }
 
+/* ---- knoppen: met marker ingekleurd, met inkt omlijnd ---- */
 button.primary{
-  font-family:'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px;
-  color: #ffffff; background: var(--accent); border: none; border-radius: 10px;
-  padding: 12px 26px; cursor: pointer; transition: transform 0.1s, filter 0.15s;
-  box-shadow: 0 8px 18px rgba(90, 81, 184, 0.35);
+  font-family: var(--font-hand); font-weight: 700; font-size: 18px;
+  color: var(--ll-ink); background: var(--ll-marker);
+  border: 2px solid var(--ll-ink); border-radius: var(--wobble-1);
+  padding: 9px 26px; cursor: pointer;
+  box-shadow: var(--shadow-ink);
+  transition: transform 0.12s, box-shadow 0.09s, filter 0.15s;
 }
-button.primary:hover{ filter: brightness(1.06); }
-button.primary:active{ transform: scale(0.97); }
+button.primary:hover{ transform: rotate(-0.9deg); filter: brightness(1.05); }
+button.primary:active{ transform: translate(1px, 2px); box-shadow: 0 1px 0 var(--ll-ink); }
+button.primary:disabled{ opacity: 0.45; cursor: default; transform: none; }
+
+button.secondary{
+  font-family: var(--font-hand); font-weight: 700; font-size: 16px;
+  color: var(--ll-ink); background: var(--ll-slip);
+  border: 1.5px solid var(--ll-pencil); border-radius: var(--wobble-2);
+  padding: 8px 18px; cursor: pointer;
+  transition: transform 0.12s, background 0.15s, border-color 0.15s, opacity 0.15s;
+}
+button.secondary:hover:not(:disabled){ background: #fff8d6; border-color: var(--ll-ink); transform: rotate(0.8deg); }
+button.secondary:active:not(:disabled){ transform: translateY(1px); }
+button.secondary:disabled{ opacity: 0.4; cursor: default; }
+
+/* ---- invulvelden: blauwe pen op papier ---- */
+select, input[type="text"], input[type="number"], textarea{
+  font-family: var(--font-hand);
+  color: var(--ll-pen);
+  caret-color: var(--ll-pen);
+  background: var(--ll-slip);
+  border: 1.5px solid var(--ll-pencil);
+  border-radius: var(--wobble-sm);
+}
+::placeholder{ color: var(--ll-pencil); opacity: 1; }
+
+/* ---- voortgangsbalk (looseleaf "progress"): papieren goot met inktrand,
+   binnenin ingekleurd met marker ---- */
+.ll-progress{
+  position: relative;
+  height: 16px;
+  background: var(--ll-paper-shade);
+  border: 1.5px solid var(--ll-ink);
+  border-radius: 4px 3px 5px 3px / 3px 5px 3px 4px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+  overflow: hidden;
+}
+.ll-progress-fill{
+  position: absolute;
+  top: 1.5px; bottom: 1.5px; left: 1.5px; right: 1.5px;
+  border-radius: 2px 3px 2px 3px;
+  background: var(--ll-marker);
+  opacity: 0.95;
+  transform-origin: left;
+}
+
+/* ---- meldingen (bv. tips): in blauwe pen omkaderd, met een dubbele kantlijn ----
+   <div class="ll-alert info">
+     <span class="ll-alert-icon">i</span>
+     <div class="ll-alert-body"><div class="ll-alert-title">Titel</div> tekst </div>
+   </div> */
+.ll-alert{
+  --alert-ink: var(--ll-pen);
+  --alert-fill: #dce8f6;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  padding: 12px 18px 12px 30px;
+  background: var(--ll-slip);
+  color: var(--ll-ink);
+  border: 2px solid var(--alert-ink);
+  border-radius: 6px 3px 7px 4px / 3px 7px 4px 6px;
+  box-shadow: 1px 2px 0 rgba(44, 79, 158, 0.18), var(--shadow-card);
+}
+/* dubbele kantlijn links */
+.ll-alert::before{
+  content: "";
+  position: absolute;
+  top: 5px; bottom: 5px; left: 9px;
+  width: 4px;
+  border-left: 1.5px solid var(--alert-ink);
+  border-right: 1.5px solid var(--alert-ink);
+}
+.ll-alert-icon{
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px;
+  margin: 1px 12px 0 0;
+  border: 2px solid var(--alert-ink);
+  border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
+  background: var(--alert-fill);
+  color: var(--alert-ink);
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+}
+.ll-alert-body{ flex: 1 1 auto; min-width: 0; }
+.ll-alert-title{ font-weight: 700; font-size: 17px; margin-bottom: 2px; color: var(--ll-ink); }
+.ll-alert-body p, .ll-alert-body li{ color: var(--ll-ink-soft); }
 
 @media (prefers-reduced-motion: reduce){
   *{ animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

@@ -1,5 +1,5 @@
 .intro{
-  font-size: 12.5px;
+  font-size: 15px;
   color: var(--text-muted);
   line-height: 1.6;
   max-width: 480px;
@@ -15,36 +15,28 @@
   margin-bottom: 18px;
   padding: 16px 20px;
   background: var(--panel);
-  border: 1px solid var(--panel-border);
-  border-radius: 14px;
-  box-shadow: 0 6px 18px rgba(90, 90, 150, 0.12);
+  border: 1.5px solid var(--panel-border);
+  border-radius: 3px;
+  box-shadow: var(--shadow-card);
 }
 
 .control-group{ display:flex; flex-direction:column; gap: 6px; align-items:center; }
 .control-group label{
-  font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+  font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
   color: var(--text-muted); font-weight: 700;
 }
 
 select#preset-select{
   padding: 8px 12px;
-  border: 1px solid var(--panel-border);
-  border-radius: 8px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
-  background: #ffffff;
-  color: var(--text);
+  border: 1.5px solid var(--panel-border);
+  border-radius: var(--wobble-sm);
+  font-family: var(--font-hand);
+  font-size: 16px;
+  background: var(--ll-slip);
+  color: var(--ll-pen);
   cursor: pointer;
 }
 
-button.secondary{
-  font-family:'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px;
-  color: var(--accent); background: #ffffff; border: 1px solid var(--panel-border);
-  border-radius: 10px; padding: 11px 20px; cursor: pointer;
-  transition: transform 0.1s, background 0.15s;
-}
-button.secondary:hover{ background: var(--panel); }
-button.secondary:active{ transform: scale(0.97); }
 
 /* custom text modal */
 .custom-card{ max-width: 480px; text-align: left; }
@@ -54,12 +46,12 @@ button.secondary:active{ transform: scale(0.97); }
 
 .custom-card textarea{
   width: 100%;
-  border: 1px solid var(--panel-border);
-  border-radius: 10px;
+  border: 1.5px solid var(--panel-border);
+  border-radius: var(--wobble-sm);
   padding: 10px 12px;
   resize: vertical;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
+  font-family: var(--font-mono);
+  font-size: 15px;
   line-height: 1.6;
   color: var(--text);
   background: var(--panel);
@@ -74,26 +66,27 @@ button.secondary:active{ transform: scale(0.97); }
 .modal-actions button{ padding: 11px 20px; }
 
 .text-panel{
-  background: #ffffff;
-  border: 1px solid var(--panel-border);
-  border-radius: 16px;
+  background: var(--ll-slip);
+  border: 1.5px solid var(--panel-border);
+  border-radius: 3px;
   padding: 18px 20px;
   margin-bottom: 16px;
-  box-shadow: 0 8px 22px rgba(90, 90, 150, 0.14);
+  box-shadow: var(--shadow-paper);
 }
 
 .text-panel.input-panel{
-  background: var(--p1-soft);
-  border-color: #cdc8ee;
+  background: var(--ll-slip);
 }
 .text-panel.input-panel .panel-label{ color: var(--p1); }
 
+/* resultaat: een gele post-it */
 .text-panel.result-panel{
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--ll-sticky-yellow);
+  border-color: transparent;
+  box-shadow: var(--shadow-sticky);
 }
-.text-panel.result-panel .panel-label{ color: #ffffffcc; }
-.text-panel.result-panel .panel-text{ color: #ffffff; }
+.text-panel.result-panel .panel-label{ color: var(--ll-ink-soft); }
+.text-panel.result-panel .panel-text{ color: var(--ll-ink); font-weight: 500; }
 
 .panel-label{
   display:flex;
@@ -101,7 +94,7 @@ button.secondary:active{ transform: scale(0.97); }
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: var(--text-muted);
@@ -115,38 +108,37 @@ button.secondary:active{ transform: scale(0.97); }
   font-weight: 700;
   padding: 1px 7px;
   border-radius: 999px;
-  font-size: 10.5px;
+  font-size: 12.5px;
 }
-.tag-p1{ background: var(--p1-soft); color: var(--p1); }
-.tag-p2{ background: var(--accent); color: #ffffff; }
+.tag-p1{ background: var(--ll-paper-shade); color: var(--ll-ink); }
+.tag-p2{ background: var(--ll-slip); color: var(--ll-pen); box-shadow: inset 0 0 0 1px var(--ll-pencil); }
 
 .copy-btn{
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.5px;
+  font-family: var(--font-hand);
+  font-size: 14px;
+  letter-spacing: 0;
   text-transform: none;
-  color: var(--accent);
-  background: var(--panel);
-  border: 1px solid var(--panel-border);
-  border-radius: 999px;
-  padding: 8px 12px;
+  color: var(--ll-ink);
+  background: var(--ll-slip);
+  border: 1.5px solid var(--panel-border);
+  border-radius: var(--wobble-2);
+  padding: 6px 12px;
   cursor: pointer;
   transition: background 0.15s;
 }
-.copy-btn:hover{ background: #ffffff; }
+.copy-btn:hover{ border-color: var(--ll-ink); }
 
 .result-panel .copy-btn{
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(251, 248, 241, 0.55);
+  border-color: var(--ll-ink-soft);
 }
-.result-panel .copy-btn:hover{ background: rgba(255, 255, 255, 0.26); }
+.result-panel .copy-btn:hover{ background: var(--ll-slip); }
 
 .panel-text{
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: clamp(14px, 3.4vw, 17px);
   line-height: 1.7;
   letter-spacing: 0.3px;
@@ -157,11 +149,11 @@ button.secondary:active{ transform: scale(0.97); }
 
 .rotation-panel{
   background: var(--panel);
-  border: 1px solid var(--panel-border);
-  border-radius: 16px;
+  border: 1.5px solid var(--panel-border);
+  border-radius: 3px;
   padding: 20px 20px 16px;
   margin-bottom: 16px;
-  box-shadow: 0 6px 18px rgba(90, 90, 150, 0.12);
+  box-shadow: var(--shadow-card);
 }
 
 .rotation-control{
@@ -180,11 +172,11 @@ button.secondary:active{ transform: scale(0.97); }
   min-width: 70px;
 }
 .rotation-readout .label{
-  font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+  font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
   color: var(--text-muted); font-weight: 700;
 }
 .rotation-value{
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-hand);
   font-weight: 700;
   font-size: 30px;
   color: var(--accent);
@@ -194,25 +186,25 @@ button.secondary:active{ transform: scale(0.97); }
   flex: 0 0 auto;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-  border: none;
-  background: var(--accent);
-  color: #ffffff;
-  font-family: 'Space Grotesk', sans-serif;
+  border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
+  border: 2px solid var(--ll-ink);
+  background: var(--ll-marker);
+  color: var(--ll-ink);
+  font-family: var(--font-hand);
   font-weight: 700;
   font-size: 22px;
   cursor: pointer;
-  box-shadow: 0 6px 14px rgba(90, 81, 184, 0.3);
+  box-shadow: var(--shadow-ink);
   transition: transform 0.1s, filter 0.15s, opacity 0.15s;
 }
 .step-btn:hover:not(:disabled){ filter: brightness(1.06); }
-.step-btn:active:not(:disabled){ transform: scale(0.93); }
+.step-btn:active:not(:disabled){ transform: translate(1px, 2px); box-shadow: 0 1px 0 var(--ll-ink); }
 .step-btn:disabled{ opacity: 0.35; cursor: default; box-shadow: none; }
 
 .ring-wrap{
   --cell-w: clamp(24px, 5.2vw, 33px);
   --cell-h: clamp(30px, 6.2vw, 41px);
-  --row-gap: 3px;
+  --row-gap: 1.5px;
   overflow-x: auto;
   padding-bottom: 2px;
 }
@@ -223,8 +215,10 @@ button.secondary:active{ transform: scale(0.97); }
   margin: 0 auto;
 }
 
+/* een rooster op het werkblad: potloodlijnen, onderste rij in blauwe pen */
 .ring-rows{
-  box-shadow: 0 6px 16px rgba(90, 90, 150, 0.14);
+  outline: 1.5px solid var(--ll-pencil);
+  background: var(--ll-slip);
 }
 
 .ring-top, .ring-bottom-viewport{
@@ -233,6 +227,7 @@ button.secondary:active{ transform: scale(0.97); }
 }
 
 .ring-top{ margin-bottom: var(--row-gap); }
+.ring-bottom-viewport{ box-shadow: 0 -1.5px 0 var(--ll-pencil); }
 
 .ring-bottom-viewport{ overflow: hidden; }
 
@@ -249,22 +244,22 @@ button.secondary:active{ transform: scale(0.97); }
   display:flex;
   align-items:center;
   justify-content:center;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-weight: 700;
   font-size: clamp(14px, 3vw, 20px);
-  border-right: 1px solid rgba(47, 51, 80, 0.08);
+  border-right: 1px solid rgba(142, 136, 127, 0.45);
 }
 
 .ring-top .ring-cell{
-  background: var(--p1-soft);
-  color: var(--p1);
+  background: var(--ll-paper-shade);
+  color: var(--ll-ink);
 }
 
 .ring-bottom-strip .ring-cell{
-  background: var(--accent);
-  color: #ffffff;
-  border-right-color: rgba(255, 255, 255, 0.18);
+  background: var(--ll-slip);
+  color: var(--ll-pen);
 }
+.ring-cell{ font-family: var(--font-hand); font-size: clamp(16px, 3.4vw, 23px); }
 
 .anchor-frame{
   position: absolute;
@@ -272,7 +267,8 @@ button.secondary:active{ transform: scale(0.97); }
   top: 0;
   width: var(--cell-w);
   height: calc(2 * var(--cell-h) + var(--row-gap));
-  border: 3px solid var(--text);
+  border: 3px solid var(--ll-marker);
+  border-radius: 3px;
   box-sizing: border-box;
   pointer-events: none;
   z-index: 3;
@@ -280,7 +276,7 @@ button.secondary:active{ transform: scale(0.97); }
 
 .ring-caption{
   text-align:center;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text-muted);
   line-height: 1.6;
   margin: 12px 4px 0;

@@ -12,7 +12,7 @@
 
 <div class="wrap">
   <div class="masthead">
-    <div class="eyebrow"><a href="../" style="color:inherit; text-decoration:none;">← sjc-apps</a> · zoek wachtwoorden in het Adobe datalek</div>
+    <div class="eyebrow"><a href="../">← sjc-apps</a> · zoek wachtwoorden in het Adobe datalek</div>
     <h1>Data<span class="sup">lek</span></h1>
     <p class="intro">Kopieer de hash en zoek ermee in het datalek. Combineer de hints van de gebruikers tot het juiste wachtwoord en vul het in op je blad. Zit je vast? Vraag een extra tip.</p>
   </div>
@@ -33,9 +33,12 @@
   </div>
 
   <div class="tip-area">
-    <div class="text-panel tip-panel hidden" id="tip-panel">
-      <div class="panel-label"><i class="fa-solid fa-lightbulb fa-fw"></i>&nbsp;Extra tips</div>
-      <ul class="tip-list" id="tip-list"></ul>
+    <div class="ll-alert info tip-panel hidden" id="tip-panel">
+      <span class="ll-alert-icon" aria-hidden="true">i</span>
+      <div class="ll-alert-body">
+        <div class="ll-alert-title" id="tip-title">Extra tip</div>
+        <ul class="tip-list" id="tip-list"></ul>
+      </div>
     </div>
     <button class="secondary tip-btn" id="tip-btn"><i class="fa-solid fa-lightbulb fa-fw"></i>&nbsp;<span id="tip-btn-label">Toon een tip</span></button>
   </div>
@@ -148,6 +151,7 @@
       tipList.appendChild(li);
     });
     tipPanel.classList.toggle('hidden', shown === 0);
+    $('tip-title').textContent = shown > 1 ? 'Extra tips' : 'Extra tip';
 
     if (total === 0){
       tipBtn.classList.add('hidden');

@@ -2,26 +2,42 @@
 
 #step-value, #best-value{ color: var(--accent); }
 
-.progress-dots{ grid-template-columns: repeat(var(--steps, 10), 1fr); }
+/* stappen: looseleaf-voortgangsbalk (.ll-progress), opgedeeld in vakjes per stap */
+.progress-dots{
+  grid-template-columns: repeat(var(--steps, 10), 1fr);
+  grid-gap: 0; gap: 0;
+  padding: 1.5px;
+  margin-bottom: 16px;
+}
+.progress-dots .pd{
+  height: auto;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: inset -1px 0 0 rgba(142, 136, 127, 0.45);
+}
+.progress-dots .pd:last-child{ box-shadow: none; }
+.progress-dots .pd.done{ background: var(--ll-marker); border-color: transparent; }
+.progress-dots .pd.current{ background: var(--ll-hi); border-color: transparent; transform: none; }
 
 .question-bar{
   text-align:center;
-  background: #ffffff;
-  border: 1px solid var(--panel-border);
-  border-radius: 16px;
+  background: var(--ll-slip);
+  border: 1.5px solid var(--panel-border);
+  border-radius: 3px;
   padding: 24px 18px;
   margin-bottom: 16px;
-  box-shadow: 0 8px 22px rgba(90, 90, 150, 0.14);
+  box-shadow: var(--shadow-paper);
 }
 .question-bar .label{
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: var(--text-muted);
   margin-bottom: 10px;
 }
 .question-bar .eq{
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-hand);
   font-weight: 700;
   font-size: clamp(28px, 8vw, 40px);
   color: var(--text);
@@ -44,7 +60,8 @@
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  border-radius: 14px;
+  border-radius: var(--wobble-sm);
+  border: 1.5px solid rgba(142, 136, 127, 0.55);
   background: var(--tile);
   display:flex;
   align-items:center;
@@ -56,24 +73,25 @@
 }
 
 .stone .num{
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-hand);
   font-weight: 700;
-  font-size: clamp(15px, 3vw, 22px);
+  font-size: clamp(17px, 3.4vw, 25px);
   color: var(--tile-text);
 }
 
 .stone.upcoming{
   opacity: 0.4;
-  background: #f1effc;
+  background: var(--ll-paper-shade);
 }
 
 .stone.active{
   cursor: pointer;
-  box-shadow: 0 0 0 2px var(--accent), 0 3px 8px var(--tile-shadow);
+  border-color: var(--ll-ink);
+  box-shadow: 0 0 0 2px var(--ll-hi), 0 3px 8px var(--tile-shadow);
 }
 .stone.active:hover{
   transform: translateY(-2px);
-  box-shadow: 0 0 0 2px var(--accent), 0 6px 14px var(--tile-shadow);
+  box-shadow: 0 0 0 2px var(--ll-hi), 0 6px 14px var(--tile-shadow);
 }
 .stone.active:active{ transform: translateY(0); }
 
@@ -86,7 +104,7 @@
   content: "✓";
   color: var(--correct);
   font-weight: 700;
-  font-size: 18px;
+  font-size: 21px;
 }
 
 .stone.wrong{

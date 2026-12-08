@@ -1,22 +1,54 @@
 .hidden{ display: none !important; }
 
 .intro{
-  font-size: 12.5px;
+  font-size: 15px;
   color: var(--text-muted);
   line-height: 1.6;
   max-width: 520px;
   margin: 10px auto 0;
 }
 
-button.secondary{
+/* ---------- de smartphone blijft er "echt" uitzien ----------
+   Rond de telefoon geldt de looseleaf-stijl van shared/base.css; binnenin
+   bootsen we echte apps na, dus daar houden we de oude, strakke look. */
+.phone, .lightbox{
+  --panel: #e6e4fb;
+  --panel-border: #ffffffaa;
+  --tile: #ffffff;
+  --tile-shadow: rgba(60, 66, 110, 0.16);
+  --tile-text: #2f3350;
+  --accent: #5a51b8;
+  --accent-2: #7c75cc;
+  --correct: #55c793;
+  --correct-bg: #d9f5e6;
+  --wrong: #f0587a;
+  --wrong-bg: #fcdfe6;
+  --missed: #f0a93b;
+  --missed-bg: #fdecd0;
+  --text: #2f3350;
+  --text-muted: #6b7094;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: normal;
+  color: var(--text);
+}
+.phone ::selection{ background: rgba(90, 81, 184, 0.25); }
+
+.phone button.secondary{
   font-family:'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px;
   color: var(--accent); background: #ffffff; border: 1px solid var(--panel-border);
   border-radius: 10px; padding: 11px 20px; cursor: pointer;
   transition: transform 0.1s, background 0.15s, opacity 0.15s;
 }
-button.secondary:hover:not(:disabled){ background: var(--panel); }
-button.secondary:active:not(:disabled){ transform: scale(0.97); }
-button.secondary:disabled{ opacity: 0.4; cursor: default; }
+.phone button.secondary:hover:not(:disabled){ background: var(--panel); border-color: var(--panel-border); transform: none; }
+.phone button.secondary:active:not(:disabled){ transform: scale(0.97); }
+.phone button.secondary:disabled{ opacity: 0.4; cursor: default; }
+.phone button.primary{
+  font-family:'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px;
+  color: #ffffff; background: var(--accent); border: none; border-radius: 10px;
+  padding: 12px 26px; box-shadow: 0 8px 18px rgba(90, 81, 184, 0.35);
+}
+.phone button.primary:hover{ transform: none; filter: brightness(1.06); }
+.phone button.primary:active{ transform: scale(0.97); box-shadow: 0 8px 18px rgba(90, 81, 184, 0.35); }
 
 .text-panel{
   background: #ffffff;
@@ -51,7 +83,7 @@ button.secondary:disabled{ opacity: 0.4; cursor: default; }
   background: #14162a;
   border-radius: 46px;
   padding: 12px;
-  box-shadow: 0 30px 60px rgba(30, 20, 60, 0.35), inset 0 0 0 2px rgba(255,255,255,0.07);
+  box-shadow: 0 30px 50px -10px rgba(58, 44, 30, 0.45), 0 2px 4px rgba(58, 44, 30, 0.3), inset 0 0 0 2px rgba(255,255,255,0.07);
 }
 
 .phone-island{
@@ -255,13 +287,14 @@ button.secondary:disabled{ opacity: 0.4; cursor: default; }
 
 /* yougenerate */
 .gen-intro{ font-size: 12.5px; line-height: 1.6; color: #4a4e6e; margin: 4px 0 14px; }
-.pw-input{
+.phone .pw-input{
   width: 100%; box-sizing: border-box;
   font-family: 'JetBrains Mono', monospace; font-size: 14px;
-  padding: 11px 13px; border-radius: 10px; border: 1px solid var(--panel-border);
+  padding: 11px 13px; border-radius: 10px; border: 1px solid #d9d6f2;
   margin-bottom: 10px;
+  color: var(--text); background-color: #ffffff; caret-color: auto;
 }
-.pw-input:focus{ outline: 2px solid var(--accent); outline-offset: 1px; }
+.phone .pw-input:focus{ outline: 2px solid var(--accent); outline-offset: 1px; }
 .pw-check-btn{ width: 100%; }
 .pw-feedback{
   font-size: 12px; color: #c23b4f; margin-top: 10px; opacity: 0; transition: opacity 0.15s;
@@ -286,7 +319,7 @@ button.secondary:disabled{ opacity: 0.4; cursor: default; }
   display:flex; justify-content: center; align-items:center;
   margin-top: 14px; text-align:center;
 }
-.hint{ font-size: 11px; color: var(--text-muted); line-height: 1.5; }
+.hint{ font-size: 14px; color: var(--ll-ink-soft); line-height: 1.5; }
 
 /* instapic fotogrid */
 .photo-body{ padding: 3px 0 0; }
